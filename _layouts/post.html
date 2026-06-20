@@ -1,0 +1,102 @@
+---
+layout: default
+---
+{% assign cat = site.categories_list | where: "id", page.categories[0] | first %}
+{% assign read_min = content | number_of_words | divided_by: 200 | at_least: 1 %}
+{% assign now_s = site.time | date: "%s" | plus: 0 %}
+{% assign post_s = page.date | date: "%s" | plus: 0 %}
+{% assign diff_days = now_s | minus: post_s | divided_by: 86400 %}
+
+<div class="page-wrapper">
+  <div class="post-nav">
+    <a href="{{ site.baseurl }}/pages/{{ page.categories[0] }}/" class="back-link">← {{ cat.name | default: "목록" }}</a>
+  </div>
+
+  <article>
+    <div class="post-header">
+      <h1>{{ page.title }}</h1>
+      <div class="post-header-meta">
+        {% if diff_days <= 14 %}<span class="badge-new">NEW</span>{% endif %}
+        <span class="post-meta-date">{{ page.date | date: "%Y.%m.%d" }}</span>
+        <span class="post-meta-read">· {{ read_min }}분</span>
+        {% if cat %}<span class="post-tag">{{ cat.name }}</span>{% endif %}
+        {% for tag in page.tags %}<span class="post-tag">{{ tag }}</span>{% endfor %}
+      </div>
+    </div>
+    <div class="post-toc" id="postToc" style="display:none;">
+      <span class="post-toc-title">목차</span>
+      <ul id="tocList"></ul>
+    </div>
+    <div class="post-content">
+      {{ content }}
+    </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        var content = document.querySelector('.post-content');
+        var tocList = document.getElementById('tocList');
+        var postToc = document.getElementById('postToc');
+        var headers = content.querySelectorAll('h2, h3');
+        
+        if (headers.length > 1) {
+          postToc.style.display = 'block';
+          headers.forEach(function(header, index) {
+            var id = header.id || 'header-' + index;
+            header.id = id;
+            
+            var li = document.createElement('li');
+            li.className = 'toc-' + header.tagName.toLowerCase();
+            var a = document.createElement('a');
+            a.href = '#' + id;
+            a.textContent = header.textContent;
+            li.appendChild(a);
+            tocList.appendChild(li);
+          });
+
+          // ScrollSpy
+          var tocLinks = tocList.querySelectorAll('a');
+          var observerOptions = {
+            root: null,
+            rootMargin: '-10% 0px -80% 0px',
+            threshold: 0
+          };
+
+          var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+              if (entry.isIntersecting) {
+                var id = entry.target.id;
+                tocLinks.forEach(function(link) {
+                  link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+                });
+              }
+            });
+          }, observerOptions);
+
+          headers.forEach(function(header) {
+            observer.observe(header);
+          });
+        }
+      });
+    </script>
+
+    <div class="post-pagination">
+      {% if page.previous %}
+        <a href="{{ page.previous.url | prepend: site.baseurl }}" class="post-pagination-link prev">
+          <span class="pagination-dir">← 이전 글</span>
+          <span class="pagination-title">{{ page.previous.title }}</span>
+        </a>
+      {% else %}
+        <div class="post-pagination-empty"></div>
+      {% endif %}
+
+      {% if page.next %}
+        <a href="{{ page.next.url | prepend: site.baseurl }}" class="post-pagination-link next">
+          <span class="pagination-dir">다음 글 →</span>
+          <span class="pagination-title">{{ page.next.title }}</span>
+        </a>
+      {% else %}
+        <div class="post-pagination-empty"></div>
+      {% endif %}
+    </div>
+  </article>
+</div>

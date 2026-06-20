@@ -1,0 +1,84 @@
+---
+layout: default
+title: 홈
+---
+<div class="page-wrapper">
+  {% assign now_s = site.time | date: "%s" | plus: 0 %}
+  {% assign new_count = 0 %}
+  {% for post in site.posts %}
+    {% assign post_s = post.date | date: "%s" | plus: 0 %}
+    {% assign diff = now_s | minus: post_s | divided_by: 86400 %}
+    {% if diff <= 14 %}{% assign new_count = new_count | plus: 1 %}{% endif %}
+  {% endfor %}
+
+  <div class="home-breadcrumb" style="font-size:0.73rem;color:var(--text-faint);margin-bottom:0.9rem;">home</div>
+  <h1 style="font-size:1.9rem;font-weight:800;letter-spacing:-0.025em;margin-bottom:0.35rem;">Stablecoin Reference</h1>
+  <p style="color:var(--text-muted);font-size:0.9rem;max-width:480px;line-height:1.55;margin-bottom:0;">스테이블코인 학습 자료·뉴스·분석 모음 — 메커니즘, 규제, 시장, 활용 사례를 한 곳에 정리합니다.</p>
+
+  <div class="stats-row">
+    <div class="stat-item">
+      <span class="stat-label">Sections</span>
+      <span class="stat-value">{% if site.categories_list.size < 10 %}0{% endif %}{{ site.categories_list.size }}</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Articles</span>
+      <span class="stat-value">{% if site.posts.size < 10 %}0{% endif %}{{ site.posts.size }}</span>
+    </div>
+    {% if site.posts.first %}
+    <div class="stat-item">
+      <span class="stat-label">Last update</span>
+      <span class="stat-value">{{ site.posts.first.date | date: "%Y.%m.%d" }}</span>
+    </div>
+    {% endif %}
+    {% if new_count > 0 %}
+    <div class="stat-item">
+      <span class="stat-label">Status</span>
+      <span class="stat-value"><span class="new-count">{{ new_count }} NEW</span></span>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="block-header">
+    <span class="block-title">Sections</span>
+    <span class="block-sub">browse by topic</span>
+  </div>
+  <div class="sections-list">
+    {% for cat in site.categories_list %}
+      {% assign cat_posts = site.posts | where_exp: "p", "p.categories contains cat.id" %}
+      <a href="{{ site.baseurl }}/pages/{{ cat.id }}/" class="section-item">
+        <span class="section-num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+        <span class="section-name">{{ cat.icon }} {{ cat.name }}</span>
+        <span class="section-count">{% if cat_posts.size > 0 %}{% if cat_posts.size < 10 %}0{% endif %}{{ cat_posts.size }} articles{% else %}coming soon{% endif %}</span>
+        <span class="section-arrow">→</span>
+      </a>
+    {% endfor %}
+  </div>
+
+  {% if site.posts.size > 0 %}
+    {% assign display_count = site.posts.size | at_most: 5 %}
+    <div class="block-header">
+      <span class="block-title">최신 글</span>
+      <span class="block-sub">latest {{ display_count }} of {{ site.posts.size }}</span>
+    </div>
+    <div class="posts-list">
+      {% for post in site.posts limit: 5 %}
+        {% assign cat = site.categories_list | where: "id", post.categories[0] | first %}
+        {% assign post_s = post.date | date: "%s" | plus: 0 %}
+        {% assign diff = now_s | minus: post_s | divided_by: 86400 %}
+        {% assign read_min = post.content | number_of_words | divided_by: 200 | at_least: 1 %}
+        <div class="post-list-item">
+          <span class="post-list-num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+          <div class="post-list-main">
+            <a href="{{ post.url | prepend: site.baseurl }}" class="post-list-title">{{ post.title }}</a>
+            <div class="post-list-meta">
+              {% if cat %}<span class="cat-badge">{{ cat.name }}</span>{% endif %}
+              {% if diff <= 14 %}<span class="badge-new">NEW</span>{% endif %}
+              <span class="post-meta-date">{{ post.date | date: "%Y.%m.%d" }}</span>
+              <span class="post-meta-read">· {{ read_min }}분</span>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>

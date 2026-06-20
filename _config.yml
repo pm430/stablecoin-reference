@@ -1,0 +1,46 @@
+title: Stablecoin Reference
+description: 스테이블코인 학습 자료·뉴스·분석 모음 — 메커니즘, 규제, 시장, 활용 사례 정리
+baseurl: "/stablecoin-reference"
+url: "https://pm430.github.io"
+version: "v0.1"
+
+markdown: kramdown
+highlighter: rouge
+permalink: /:categories/:title/
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+# 카테고리 정의
+categories_list:
+  - id: onboarding
+    name: 온보딩
+    desc: 스테이블코인 입문 — USDT·USDC·DAI 등 기초 개념
+    icon: 🚀
+  - id: mechanism
+    name: 메커니즘
+    desc: 알고리즘 vs 담보형 vs CBDC 작동 원리
+    icon: ⚙️
+  - id: regulation
+    name: 규제
+    desc: 글로벌 규제 동향 — MiCA, 한국 가상자산법 등
+    icon: ⚖️
+  - id: market
+    name: 시장
+    desc: 시장 데이터·트렌드·온체인 지표
+    icon: 📊
+  - id: use-cases
+    name: 활용 사례
+    desc: 결제, 디파이, 무역금융 등 실전 활용
+    icon: 💡
+  - id: deep-dives
+    name: 심층 분석
+    desc: 리스크, 탈페깅 사례, 구조적 취약점 분석
+    icon: 🔬
+
+exclude:
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock
+  - README.md
