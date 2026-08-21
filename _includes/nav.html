@@ -3,7 +3,7 @@
 
     <div class="sidebar-logo">
       <span class="sidebar-author">pm430</span>
-      <a href="{{ site.baseurl }}/" class="sidebar-title">AI Reference</a>
+      <a href="{{ site.baseurl }}/" class="sidebar-title">{{ site.title }}</a>
     </div>
 
     <div class="sidebar-search">
@@ -35,6 +35,19 @@
       </nav>
     </div>
 
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Explore</div>
+      <nav class="sidebar-nav">
+        <a href="{{ site.baseurl }}/pages/glossary/" class="sidebar-link{% if page.url == '/pages/glossary/' %} active{% endif %}">
+          <span>📖 용어 사전</span>
+          <span class="sidebar-count">{% if site.data.glossary.size < 10 %}0{% endif %}{{ site.data.glossary.size }}</span>
+        </a>
+        <a href="{{ site.baseurl }}/pages/tags/" class="sidebar-link{% if page.url == '/pages/tags/' %} active{% endif %}">
+          <span>🏷️ 태그 목록</span>
+          <span class="sidebar-count">{% if site.tags.size < 10 %}0{% endif %}{{ site.tags.size }}</span>
+        </a>
+      </nav>
+    </div>
 
     <div class="sidebar-footer">
       <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
@@ -43,7 +56,7 @@
           <button class="theme-btn" data-theme="dark" title="다크 모드">🌙</button>
         </div>
         <div style="display:flex; gap: 0.5rem;">
-          <a href="https://github.com/pm430/ai-reference" target="_blank" rel="noopener noreferrer" class="sidebar-link-sm" style="padding:0">GitHub</a>
+          <a href="https://github.com/pm430/stablecoin-reference" target="_blank" rel="noopener noreferrer" class="sidebar-link-sm" style="padding:0">GitHub</a>
           <a href="{{ site.baseurl }}/feed.xml" class="sidebar-link-sm" style="padding:0">RSS</a>
         </div>
       </div>

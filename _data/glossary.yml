@@ -1,0 +1,132 @@
+- id: pegging
+  term: 페깅 (Pegging)
+  en: Pegging
+  category: 메커니즘
+  summary: 스테이블코인의 가격을 특정 기초자산(예: 1 USD)과 동일하게 고정하는 상태
+  description: 스테이블코인이 목표로 하는 명목 가치(대부분 1달러)를 시장에서 지속적으로 유지하도록 설계된 구조적 상태입니다. 발행·상환 시스템과 차익거래자의 유동성 공급을 통해 가격이 목표치에 수렴합니다.
+
+- id: depegging
+  term: 디페깅 / 탈페깅 (De-pegging)
+  en: De-pegging
+  category: 리스크
+  summary: 스테이블코인의 시장 가격이 목표 고정 가격(1달러)에서 비정상적으로 이탈하는 현상
+  description: 시장의 신뢰 붕괴, 담보 자산의 손실, 은행 지급 불능(예: 2023년 SVB 사태의 USDC), 대규모 뱅크런 등으로 인해 발생합니다. 하락 디페깅뿐 아니라 공급 부족으로 인한 상승 디페깅(프리미엄)도 포함됩니다.
+
+- id: over-collateralization
+  term: 과담보 (Over-collateralization)
+  en: Over-collateralization
+  category: 메커니즘
+  summary: 발행할 코인 가치보다 더 큰 가치의 자산을 담보로 예치하는 방식
+  description: 담보로 사용되는 암호화폐(ETH, BTC 등)의 가격 변동성에 대응하기 위해 150%~200% 이상의 담보 비율을 요구합니다. 담보 가치가 일정 기준 이하로 하락하면 강제 청산 프로토콜이 실행됩니다. (대표 예: MakerDAO의 DAI/USDS, Liquity의 LUSD)
+
+- id: liquidation
+  term: 청산 (Liquidation)
+  en: Liquidation
+  category: 리스크
+  summary: 담보 가치가 최저 담보 비율 밑으로 떨어졌을 때 스마트 컨트랙트가 담보를 강제 매각하는 절차
+  description: 대출 프로토콜과 과담보 스테이블코인 시스템의 지급 불능(Insolvency)을 방지하기 위해 경매 또는 봇(Liquidator)을 통해 담보를 할인된 가격에 매각하고 부채를 상환합니다.
+
+- id: arbitrage
+  term: 차익거래 (Arbitrage)
+  en: Arbitrage
+  category: 시장/운용
+  summary: 동일한 자산의 거래소 간 또는 시장-발행사 간 가격 차이를 이용해 무위험 수익을 얻는 거래
+  description: 스테이블코인 가격이 $1.02로 오르면 발행사에서 $1에 발행하여 시장에 팔고, $0.98로 떨어지면 시장에서 사서 발행사에 $1에 상환함으로써 가격을 1달러로 복귀시키는 페깅 유지의 핵심 동력입니다.
+
+- id: mint-redeem
+  term: 발행 및 상환 (Mint / Redeem)
+  en: Mint / Redeem
+  category: 메커니즘
+  summary: 담보를 입금하고 신규 코인을 생성(Mint)하거나, 코인을 반납하고 담보를 인출(Redeem)하는 과정
+  description: 1차 시장(Primary Market)에서 공인 참여자(Authorized Participants)나 스마트 컨트랙트를 통해 수행되며, 스테이블코인의 총 공급량을 조절하는 기본 메커니즘입니다.
+
+- id: proof-of-reserves
+  term: 준비금 증명 (Proof of Reserves, PoR)
+  en: Proof of Reserves (PoR)
+  category: 투명성/감사
+  summary: 유통 중인 스테이블코인 수량 이상의 자산을 실제로 보유하고 있음을 검증하는 암호학적/회계적 증명
+  description: 온체인 오라클(예: Chainlink PoR)이나 독립 회계법인의 실사를 통해 준비금의 진위와 규모를 투명하게 공개함으로써 준비금 고갈 및 부실 운영 우려를 완화합니다.
+
+- id: attestation
+  term: 어테스테이션 (Attestation)
+  en: Attestation
+  category: 투명성/감사
+  summary: 특정 시점(스냅샷)을 기준으로 준비금 보유 상태를 확인해주는 회계법인의 확인 보고서
+  description: 종합 회계 감사(Full Audit)와 달리 과거 내부 통제 프로세스 전체를 검증하지는 않으며, 보고서 작성 기준 시점에 해당 자산이 금고에 존재하는지를 서명하는 형태입니다. (USDT가 주로 활용)
+
+- id: full-audit
+  term: 전체 감사 (Full Audit)
+  en: Full Audit
+  category: 투명성/감사
+  summary: 재무제표, 자금 흐름, 내부 통제 절차 전반을 독립적인 감사인이 종합적으로 검증하는 최고 수준의 회계 감사
+  description: 일반적인 기업 회계 기준에 따라 수행되며, Attestation보다 훨씬 엄격하고 포괄적인 신뢰성을 제공합니다. (Circle의 USDC 등)
+
+- id: bank-run
+  term: 뱅크런 (Bank Run)
+  en: Bank Run
+  category: 리스크
+  summary: 대규모 이용자가 지급 불능을 우려하여 일시에 예치금 또는 담보 상환을 요구하는 사태
+  description: 법정화폐 담보형 코인의 은행 예치금 동결이나 알고리즘 스테이블코인의 신뢰 위기 시 발생하며, 준비금 유동성이 부족할 경우 심각한 탈페깅과 프로젝트 붕괴로 이어집니다.
+
+- id: death-spiral
+  term: 죽음의 소용돌이 (Death Spiral)
+  en: Death Spiral
+  category: 리스크
+  summary: 알고리즘 스테이블코인의 가격 하락이 담보 토큰의 무한 발행과 투매를 유발하여 자산 가치가 0으로 수렴하는 현상
+  description: 2022년 Terra(UST)-LUNA 사태의 핵심 원인으로, 페그 유지를 위해 담보 역할을 하던 LUNA가 대량 발행되면서 급락하고, 이에 따라 UST 공포가 가속화되어 연쇄 파멸에 이른 현상입니다.
+
+- id: delta-neutral
+  term: 델타 뉴트럴 (Delta Neutral)
+  en: Delta Neutral
+  category: 메커니즘
+  summary: 기초 자산 가격 변동에 따른 포트폴리오의 전체 위험(델타)을 0으로 만들어 가격 변동을 상쇄하는 전략
+  description: Ethena의 USDe처럼 현물 암호화폐(ETH/stETH)를 매수함과 동시에 파생상품 거래소에서 동일한 수량의 숏(Short) 포지션을 잡아 가격 변동 위험을 헷지하고 펀딩비를 수익으로 수취하는 메커니즘입니다.
+
+- id: funding-rate
+  term: 펀딩비 (Funding Rate)
+  en: Funding Rate
+  category: 시장/운용
+  summary: 무기한 선물 계약 가격을 현물 가격에 일치시키기 위해 롱과 숏 포지션 보유자 간에 주기적으로 주고받는 비용
+  description: 합성 스테이블코인(USDe 등)의 주요 수익원이 되며, 강세장에서는 숏 포지션이 롱 포지션으로부터 높은 펀딩비를 받지만, 약세장에서는 펀딩비가 마이너스로 전환되어 역마진 손실이 발생할 수 있습니다.
+
+- id: oracle
+  term: 오라클 (Oracle)
+  en: Oracle
+  category: 기술
+  summary: 블록체인 외부(오프체인)의 현실 세계 데이터(예: 담보 자산의 실시간 시세)를 스마트 컨트랙트로 전달하는 인프라
+  description: 과담보 대출 시스템에서 청산 여부를 결정하는 핵심 요소이며, 오라클 가격 조작이나 지연 공격(Oracle Manipulation)은 디파이 담보 시스템의 주요 취약점 중 하나입니다.
+
+- id: rwa
+  term: 실물 연계 자산 (Real World Assets, RWA)
+  en: Real World Assets (RWA)
+  category: 시장/운용
+  summary: 미국 국채, 부동산, 회사채 등 전통 금융 시장의 실물 자산을 블록체인 상에 토큰화한 자산
+  description: 최근 스테이블코인 발행사들이 준비금을 고금리 미국 단기 국채(T-Bills)로 운용하여 막대한 이자 수익을 창출하거나, 이를 사용자에게 배분하는 수익형(Yield-bearing) 스테이블코인의 핵심 담보 자산으로 부상했습니다.
+
+- id: mica
+  term: MiCA (Markets in Crypto-Assets)
+  en: Markets in Crypto-Assets (MiCA)
+  category: 규제
+  summary: 유럽연합(EU)이 세계 최초로 도입한 포괄적 암호자산 규제 프레임워크
+  description: 스테이블코인을 전자화폐토큰(EMT)과 자산준거토큰(ART)으로 세분화하고, 준비금의 60% 이상을 분산된 은행 예치금으로 보유하도록 강제하며, 비인가 스테이블코인의 거래를 엄격히 제한합니다.
+
+- id: blacklist-freezing
+  term: 블랙리스트 / 자산 동결 (Blacklist / Asset Freezing)
+  en: Blacklist / Freezing
+  category: 규제
+  summary: 중앙화된 발행사가 사법 기관의 요청이나 해킹 대응을 위해 특정 지갑 주소의 토큰 전송을 강제로 차단하는 기능
+  description: USDT와 USDC의 스마트 컨트랙트 코드 내에는 관리자 권한으로 특정 주소를 동결할 수 있는 내장 함수가 포함되어 있어, 완벽한 탈중앙성과 검열 저항성을 갖지는 않습니다.
+
+- id: psm
+  term: 페그 안정성 모듈 (Peg Stability Module, PSM)
+  en: Peg Stability Module (PSM)
+  category: 메커니즘
+  summary: 탈중앙 스테이블코인이 USDC 등 다른 안정적인 코인과 수수료 없이 1:1로 즉시 교환되도록 만든 스마트 컨트랙트
+  description: MakerDAO가 DAI의 1달러 페그를 단단하게 유지하기 위해 도입한 장치로, 페그 유지력은 대폭 향상되었으나 USDC 의존도가 높아져 탈중앙성을 일부 희생했다는 평가도 받습니다.
+
+- id: cbdc
+  term: 중앙은행 디지털화폐 (Central Bank Digital Currency, CBDC)
+  en: CBDC
+  category: 규제
+  summary: 중앙은행이 직접 발행하고 법정화폐와 동일한 법적 효력을 갖는 디지털 형태의 화폐
+  description: 민간 기업이 발행하는 스테이블코인과 달리 신용 리스크가 전혀 없으며, 도매형(금융기관 간 결제)과 소매형(일반 국민 사용)으로 나뉩니다. 향후 스테이블코인과 경쟁 및 공존 관계를 형성할 전망입니다.

@@ -1,0 +1,169 @@
+---
+layout: default
+title: 용어 사전 (Glossary)
+permalink: /pages/glossary/
+---
+
+<div class="page-wrapper">
+  <div class="page-breadcrumb">
+    <a href="{{ site.baseurl }}/">home</a>
+    <span>/</span>
+    <span>glossary</span>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+    <div>
+      <h1 class="cat-title">용어 사전 (Glossary)</h1>
+      <p class="cat-desc-text">스테이블코인 생태계와 DeFi, 규제에서 자주 쓰이는 핵심 용어들을 체계적으로 정리한 사전입니다.</p>
+    </div>
+    <div class="stats-row" style="margin-top: 0;">
+      <div class="stat-item">
+        <span class="stat-label">Total Terms</span>
+        <span class="stat-value">{{ site.data.glossary.size }}개</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 용어 검색 및 카테고리 필터 -->
+  <div class="glossary-controls" style="margin: 2rem 0 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+    <div style="position: relative;">
+      <input type="text" id="glossarySearch" placeholder="용어, 영문명, 설명 검색..." aria-label="용어 검색"
+             style="width: 100%; padding: 0.75rem 1rem 0.75rem 2.5rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text); font-size: 0.95rem; outline: none; transition: border-color 0.2s;">
+      <span style="position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%); opacity: 0.5; font-size: 1rem;">⌕</span>
+    </div>
+
+    <div class="glossary-category-filter" style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+      <button class="glossary-cat-btn active" data-category="all">전체</button>
+      <button class="glossary-cat-btn" data-category="메커니즘">⚙️ 메커니즘</button>
+      <button class="glossary-cat-btn" data-category="리스크">⚠️ 리스크</button>
+      <button class="glossary-cat-btn" data-category="투명성/감사">🔍 투명성/감사</button>
+      <button class="glossary-cat-btn" data-category="시장/운용">📊 시장/운용</button>
+      <button class="glossary-cat-btn" data-category="규제">⚖️ 규제</button>
+      <button class="glossary-cat-btn" data-category="기술">💻 기술</button>
+    </div>
+  </div>
+
+  <!-- 용어 카드 리스트 -->
+  <div class="glossary-grid" id="glossaryGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.2rem; margin-top: 1.5rem;">
+    {% for item in site.data.glossary %}
+      <div class="glossary-card" id="{{ item.id }}" data-category="{{ item.category }}" data-term="{{ item.term | downcase }}" data-en="{{ item.en | downcase }}" data-desc="{{ item.description | downcase }}"
+           style="border: 1px solid var(--border); border-radius: 10px; background: var(--bg-card); padding: 1.25rem; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
+          <div>
+            <h3 style="margin: 0; font-size: 1.1rem; font-weight: 700; color: var(--text);">
+              <a href="#{{ item.id }}" style="color: inherit; text-decoration: none;">{{ item.term }}</a>
+            </h3>
+            <span style="font-size: 0.8rem; color: var(--text-muted); font-family: monospace;">{{ item.en }}</span>
+          </div>
+          <span class="post-tag" style="margin: 0; font-size: 0.75rem;">{{ item.category }}</span>
+        </div>
+
+        <div style="font-weight: 600; font-size: 0.88rem; color: var(--primary); margin: 0.4rem 0 0.6rem;">
+          {{ item.summary }}
+        </div>
+
+        <p style="font-size: 0.85rem; line-height: 1.55; color: var(--text-muted); margin: 0; flex-grow: 1;">
+          {{ item.description }}
+        </p>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div id="noResults" style="display: none; text-align: center; padding: 4rem 1rem; color: var(--text-muted);">
+    검색 결과가 없습니다. 다른 검색어를 입력해보세요.
+  </div>
+</div>
+
+<style>
+.glossary-cat-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.glossary-cat-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.glossary-cat-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+}
+.glossary-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const searchInput = document.getElementById('glossarySearch');
+  const catButtons = document.querySelectorAll('.glossary-cat-btn');
+  const cards = document.querySelectorAll('.glossary-card');
+  const noResults = document.getElementById('noResults');
+
+  let currentCategory = 'all';
+  let currentSearch = '';
+
+  function filterCards() {
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const cardCat = card.getAttribute('data-category');
+      const cardTerm = card.getAttribute('data-term') || '';
+      const cardEn = card.getAttribute('data-en') || '';
+      const cardDesc = card.getAttribute('data-desc') || '';
+
+      const matchCat = (currentCategory === 'all' || cardCat === currentCategory);
+      const matchSearch = (currentSearch === '' || 
+        cardTerm.includes(currentSearch) || 
+        cardEn.includes(currentSearch) || 
+        cardDesc.includes(currentSearch));
+
+      if (matchCat && matchSearch) {
+        card.style.display = 'flex';
+        visibleCount++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    if (visibleCount === 0) {
+      noResults.style.display = 'block';
+    } else {
+      noResults.style.display = 'none';
+    }
+  }
+
+  searchInput.addEventListener('input', function(e) {
+    currentSearch = e.target.value.toLowerCase().trim();
+    filterCards();
+  });
+
+  catButtons.forEach(btn => {
+    btn.addEventListener('click', function() {
+      catButtons.forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      currentCategory = this.getAttribute('data-category');
+      filterCards();
+    });
+  });
+
+  // URL hash 강조
+  if (window.location.hash) {
+    const targetId = window.location.hash.substring(1);
+    const targetCard = document.getElementById(targetId);
+    if (targetCard) {
+      targetCard.scrollIntoView({ behavior: 'smooth' });
+      targetCard.style.borderColor = 'var(--primary)';
+      targetCard.style.backgroundColor = 'rgba(59, 130, 246, 0.05)';
+    }
+  }
+});
+</script>
