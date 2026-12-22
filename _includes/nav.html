@@ -38,6 +38,9 @@
     <div class="sidebar-section">
       <div class="sidebar-section-label">Explore</div>
       <nav class="sidebar-nav">
+        <a href="{{ '/pages/industry-watch/' | relative_url }}" class="sidebar-link{% if page.url == '/pages/industry-watch/' %} active{% endif %}">
+          <span>📰 업계 이슈 트래커</span>
+        </a>
         <a href="{{ site.baseurl }}/pages/glossary/" class="sidebar-link{% if page.url == '/pages/glossary/' %} active{% endif %}">
           <span>📖 용어 사전</span>
           <span class="sidebar-count">{% if site.data.glossary.size < 10 %}0{% endif %}{{ site.data.glossary.size }}</span>
