@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 475" role="img" aria-labelledby="title desc">
+  <title id="title">결제 상태 분리와 예외 처리</title>
+  <desc id="desc">결제 요청, 입금 관측, 체인 확인 기준 충족, 내부 승인 및 정산. 위험·미결 거래는 보류 후 대사하고 환불은 별도 승인한다.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#83b8d2"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#e2b96f"/></marker>
+    <style>text{font-family:Arial,'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif;fill:#e4edf8}.heading{font-size:29px;font-weight:700}.label{font-size:21px;font-weight:700}.small{font-size:14px;fill:#a9bdd3}.sub{font-size:15px;fill:#c0cee0}</style>
+  </defs>
+  <rect width="960" height="475" rx="22" fill="#102238"/>
+  <text x="34" y="47" class="heading">결제 거래 · 상태를 나눠 운영</text><text x="34" y="76" class="sub">On-chain 확인과 PG 내부 승인, 가맹점 정산을 분리한다.</text>
+  <g fill="none" stroke="#83b8d2" stroke-width="2.6" marker-end="url(#a)">
+    <path d="M196 170H217"/><path d="M378 170H399"/><path d="M560 170H581"/><path d="M742 170H763"/>
+  </g>
+  <g fill="#183852" stroke="#325c7a" stroke-width="1.2">
+    <rect x="36" y="111" width="160" height="120" rx="13"/>
+    <rect x="218" y="111" width="160" height="120" rx="13"/>
+    <rect x="400" y="111" width="160" height="120" rx="13" fill="#163f45" stroke="#469694"/>
+    <rect x="582" y="111" width="160" height="120" rx="13"/>
+    <rect x="764" y="111" width="160" height="120" rx="13" fill="#29466a" stroke="#698cc0"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="116" y="142" class="small">ORDER</text><text x="116" y="174" class="label">결제 요청</text><text x="116" y="201" class="sub">금액·만료·주문 ID</text>
+    <text x="298" y="142" class="small">OBSERVED</text><text x="298" y="174" class="label">입금 관측</text><text x="298" y="201" class="sub">토큰·네트워크</text>
+    <text x="480" y="142" class="small">CONFIRMED</text><text x="480" y="174" class="label">체인 확인</text><text x="480" y="201" class="sub">확정 정책 충족</text>
+    <text x="662" y="142" class="small">APPROVED</text><text x="662" y="174" class="label">내부 승인</text><text x="662" y="201" class="sub">검증·중복 방지</text>
+    <text x="844" y="142" class="small">SETTLED</text><text x="844" y="174" class="label">정산 완료</text><text x="844" y="201" class="sub">실제 지급 확인</text>
+  </g>
+  <g fill="none" stroke="#e2b96f" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#b)">
+    <path d="M298 232V286H451V308"/>
+    <path d="M662 232V286H509V308"/>
+    <path d="M844 232V333H701"/>
+  </g>
+  <text x="478" y="266" class="small" text-anchor="middle">불일치·만료·미결·위험</text>
+  <rect x="258" y="309" width="443" height="108" rx="13" fill="#4b3827" stroke="#b58446"/>
+  <text x="479" y="342" text-anchor="middle" class="label" style="fill:#ffe3b5">보류 · 독립 검증 · 대사</text>
+  <text x="479" y="373" text-anchor="middle" class="sub">원주문을 다시 생성하지 않고 상태 확인</text>
+  <text x="479" y="397" text-anchor="middle" class="sub">정정·환불이 필요하면 별도 승인 거래</text>
+  <text x="36" y="449" class="small">설명용 자체 제작 · 실제 승인·정산 순서는 계약 및 서비스 설계에 따라 달라질 수 있음</text>
+</svg>

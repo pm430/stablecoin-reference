@@ -2,73 +2,21 @@
 layout: post
 title: "USDT vs USDC — 담보 구조 비교"
 categories: onboarding
-tags: [USDT, USDC, Tether, Circle, 담보, 준비금, 법정화폐담보형]
+tags: [USDT, USDC, Tether, Circle, 준비금, 상환]
 date: 2026-06-21 09:00:00 +0900
-excerpt: "시가총액 1·2위 스테이블코인 USDT와 USDC의 담보 구조, 준비금 구성, 투명성 수준을 비교합니다."
+last_modified_at: 2026-12-22 08:00:00 +0900
+excerpt: "두 달러 연동 스테이블코인의 준비금 공시, 검증 범위와 상환 조건을 비교합니다."
 ---
 
-## 한 줄 요약
+둘 다 달러 연동을 목표로 하지만 준비금·상환 약관·지원 경로가 같지는 않습니다. 아래는 2026년 12월 22일 공개 자료 확인 기준입니다.
 
-USDT(Tether)와 USDC(Circle)는 모두 달러 1:1 연동 법정화폐 담보형 스테이블코인이지만, **준비금 구성**, **감사 수준**, **발행 철학**에서 결정적 차이가 있다.
+| 비교 | USDT | USDC |
+|---|---|---|
+| 준비금 자료 | [Tether 분기별 준비금 보고서](https://tether.to/transparency/)에서 적용 발행사, 구성, 기준일 확인 | [Circle 공시](https://www.circle.com/transparency)에서 은행 예치금·미국 국채·익일 역레포 등 보유 형태 확인 |
+| 독립 검증 | 분기말 준비금 관련 독립 검증 보고서 | 주간 준비금 공시와 월간 독립 검증. 월간 보고서는 준비금에 대한 attestation이지 발행사 전체 재무제표 감사가 아님 |
+| 직접 상환 | [Tether 공식 약관](https://tether.to/en/legal/)에서 고객 자격, 한도, 수수료 확인 | [USDC 약관](https://www.circle.com/legal/usdc-terms)과 사용하는 지역·서비스의 적용 조건 확인 |
+| 실제 전송 | 거래소/지갑과 상대방이 같은 토큰·네트워크·입출금 경로를 지원하는지 확인 | 동일 |
 
----
+시가총액과 담보 비중은 보고일이 달라지면 바뀝니다. 같은 기준 시점의 공개 보고서끼리 비교하고, 보고서가 확인하는 법인·자산·부채와 범위를 읽어야 합니다. 시장가는 두 토큰 모두 목표 가격에서 벗어난 적이 있습니다. [BIS의 2022년 사례](https://www.bis.org/publications/aer-2022/future-monetary-system) · [Circle의 2023년 SVB 발표](https://www.circle.com/pressroom/3-3-billion-of-usdc-reserve-risk-removed-dollar-de-peg-closes)
 
-## 기본 정보
-
-| 항목 | USDT (Tether) | USDC (Circle) |
-|------|--------------|---------------|
-| 발행사 | Tether Ltd | Circle Internet Financial |
-| 출시 | 2014 | 2018 |
-| 시가총액 (2026.06 기준) | ~1,100억 달러 | ~330억 달러 |
-| 주요 체인 | Tron, Ethereum, Solana 등 | Ethereum, Solana, Base 등 |
-| 감사 방식 | Attestation (BDO Italia) | Full audit (Deloitte) |
-
----
-
-## 준비금 구성
-
-### USDT
-- 미국 단기채(T-Bills): 약 80%+
-- 머니마켓 펀드, 역레포, 기타 자산 포함
-- 초창기에는 상업어음·담보대출 비중이 높아 투명성 논란 존재
-- 현재는 구성이 단기채 중심으로 이동했으나 **분기별 attestation** 방식 유지
-
-### USDC
-- 미국 단기채 + 현금성 자산 (규정상 최고 등급 자산만)
-- BlackRock의 Circle Reserve Fund를 통해 운용
-- **월별 전체 감사(full audit)** — Deloitte
-- 준비금 보고서가 가장 투명한 대형 스테이블코인으로 평가
-
----
-
-## 핵심 차이: 투명성
-
-| 기준 | USDT | USDC |
-|------|------|------|
-| 감사 빈도 | 분기 | 월간 |
-| 감사 깊이 | Attestation | Full audit |
-| 준비금 공시 | 개요 수준 | 자산별 상세 |
-| 신뢰 모델 | "신뢰해라" | "확인하라" |
-
-USDC는 2023년 SVB 사태 당시 약 33억 달러 현금이 SVB에 묶이며 일시 탈페깅($0.87까지 하락)을 경험했지만, 미국 정부의 예금자 보호 결정 이후 빠르게 회복했다.
-
----
-
-## 탈페깅 리스크 관점
-
-- **USDT**: 시장에서 "불투명하다"는 의심이 잦지만 실제 탈페깅 사건은 없음. 규모가 워낙 크고 시장 유동성이 깊어 충격 흡수력이 높음.
-- **USDC**: SVB 쇼크를 겪었지만 자산 구성의 투명성이 빠른 시장 신뢰 회복에 기여.
-
----
-
-## 요약
-
-- 투명성과 규제 적합성을 중시한다면 → **USDC**
-- 유동성과 체인 생태계 커버리지를 우선한다면 → **USDT**
-- 두 코인 모두 법정화폐 담보형으로, 알고리즘형(Terra/Luna)과는 근본적으로 다른 안전성을 제공
-
----
-
-**관련 글**
-- 온보딩 카테고리: [스테이블코인 필수 개념과 핵심 메커니즘 총정리]({{ '/onboarding/스테이블코인-필수-개념과-핵심-메커니즘-총정리/' | prepend: site.baseurl }})
-- 심층 분석: USDC SVB 탈페깅 사건 타임라인 (예정)
+다음 읽기: [발행·상환·준비금]({{ site.baseurl }}{% post_url 2026-12-22-mint-redeem-reserves %}) · [탈페깅 비교]({{ site.baseurl }}{% post_url 2026-12-22-stablecoin-depegging-cases %})
