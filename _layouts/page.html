@@ -5,7 +5,7 @@ layout: default
 {% assign cat_posts = site.posts | where_exp: "post", "post.categories contains page.category_id" | sort: "date" | reverse %}
 
 <div class="page-wrapper">
-  {% if cat %}
+  {% if page.category_id and cat %}
 
     <div class="page-breadcrumb">
       <a href="{{ site.baseurl }}/">home</a>
@@ -116,6 +116,8 @@ layout: default
     {% endif %}
 
   {% else %}
-    {{ content }}
+    <div class="post-content">
+      {{ content }}
+    </div>
   {% endif %}
 </div>
