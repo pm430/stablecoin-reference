@@ -23,6 +23,22 @@ excerpt: "고객 결제수단과 기관 정산자산을 구분하고 실패·환
 4. 환불을 원거래의 단순 취소로 가정하지 않는다. 원주문과 새 환불 거래를 연결하고 승인, 이중 환불 방지, 금액·환율·네트워크 수수료 책임을 정한다.
 5. 고객 주문 원장, 공급자·체인 관측 결과, 은행의 입출금 내역을 대조한다. 은행 휴무 및 온·오프램프 장애를 따로 시험하고 미결 건의 책임자를 정한다.
 
+![PG 거래의 상태 분리 예시: 결제 요청, 입금 관측, 확인 기준 충족, 내부 승인, 정산. 예외 보류·대사 및 환불 승인 별도.]({{ '/assets/images/pg-transaction-control.svg' | relative_url }})
+
+## 국내 PG 정산자금 보호는 토큰 준비금과 다르다
+
+2026년 12월 17일부터 시행된 개정 전자금융거래법은 국내 PG의 판매자 등 정산대상금액에 대해 외부관리 의무를 규정한다. 금융위원회의 12월 15일 시행령 보도자료에 따르면 적용 비율은 다음과 같다.
+
+| 적용 시작일 | 외부관리 비율 |
+|---|---:|
+| 2026-12-17 | 60% |
+| 2027-12-17 | 80% |
+| 2028-12-17 이후 | 100% |
+
+신탁, 예치 또는 지급보증보험이라는 법정 방식과 관리 기준을 준수해야 한다. 이것은 **판매자에게 지급할 정산대상금액의 보호**에 관한 의무로, 스테이블코인 발행사가 토큰 상환을 위해 준비자산을 보유하는 것과 별개다. 자사 또는 파트너가 토큰을 보유하거나 발행사 준비금 보고서를 확보했다는 사실만으로 이 외부관리 의무가 충족되었다고 볼 수 없다. 적용 범위·산정·관리 방법은 구체적인 거래·계약 형태에 맞춰 확인한다. [금융위원회 발표(2026-12-15)](https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793791)
+
 **도입 기준:** 시험은 지원 토큰과 네트워크를 최소화한다. 주말 정산 리드타임, 환전을 포함한 총비용, 수동 대사 건수, 환불 완료 시간과 중단·되돌리기 기준을 도입 전후 같은 지표로 비교한다. 인허가 및 고객보호 적용 범위는 별도 검토한다.
 
 [VISA 미국 기관 정산 발표](https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.21951.html) · [Visa Direct 사전 자금 예치 사례](https://corporate.visa.com/content/VISA/visacorporate/global/en/home/sites/visa-perspectives/newsroom/visa-direct-moves-stablecoin-pilots-production.html)
+
+관련 글: [지갑·거래 통제]({{ site.baseurl }}{% post_url 2026-12-22-stablecoin-wallet-controls %}) · [국경 간 지급 레일과 총비용]({{ site.baseurl }}{% post_url 2026-12-22-stablecoin-cross-border-payment %}).

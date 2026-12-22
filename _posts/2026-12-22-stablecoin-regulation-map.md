@@ -17,6 +17,11 @@ excerpt: "발행, 유통, 상환과 시행 단계를 나라별로 구분해서 �
 | 홍콩 | [HKMA](https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/04/20260410-4/)는 2026-04-10 Anchorpoint Financial과 HSBC에 발행 라이선스를 부여했다. | 라이선스 부여와 상품 출시를 분리해 확인한다. [현행 등록부](https://www.hkma.gov.hk/eng/regulatory-resources/registers/register-of-licensed-stablecoin-issuers/) 참고. |
 | 일본 | [FSA](https://www.fsa.go.jp/en/newsletter/weekly2026/690.html)는 2026-06-01 전자결제수단·암호자산 중개업 등록 제도 시행을 안내했다. | 중개업 등록과 발행 자격을 혼동하지 않는다. [FSA 전자결제수단 등록업체 목록](https://www.fsa.go.jp/en/regulated/licensed/denshikessaisyudan.pdf)을 확인한다. |
 
+### 한국에서 확인할 최근 제도 변화
+
+- 금융위는 2026년 11월 24일 디지털자산법안의 입법 추진 방안을 논의했다. 은행권 지분 과반 컨소시엄을 초기 발행 주체로 검토하되, 비은행 기술·핀테크 기업의 참여도 포함한 **추진안**이다. [금융위 발표](https://www.korea.kr/news/policyNewsView.do?newsId=148976382)
+- 2026년 12월 22일 정부는 새 디지털자산법과 연계해 국경 간 스테이블코인 거래의 외환법상 제도화를 추진하겠다고 발표했다. 발행 인가와 외환 영업 허용은 별도 사안이며, 현재 적용 중인 법으로 간주해선 안 된다. [정부 정책 설명](https://www.korea.kr/news/policyNewsView.do?newsId=148978499) · [경제정책방향 원자료](https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794893)
+
 **한국 실무 구분:** [한국은행 프로젝트 한강](https://www.bok.or.kr/portal/bbs/B0000347/view.do?menuNo=201106&nttId=11065408)은 은행 예금토큰과 기관용 중앙은행 디지털화폐 기반의 실거래 실험이다. 민간 원화 스테이블코인 출시를 뜻하지 않는다.
 
 **검토 순서:** 어느 법인이 어떤 고객에게 어떤 행위를 하는가 → 발행·상환 권리는 어디에 명시됐는가 → 자산보관·이용자 보호와 감독 범위는 무엇인가 → 공포·시행·경과조치 날짜가 각각 언제인가.

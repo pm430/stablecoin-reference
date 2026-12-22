@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-labelledby="title desc">
+  <title id="title">국경 간 지급의 자금 경로</title>
+  <desc id="desc">원화 납입, 토큰 매입, 체인 전송, 토큰 환전, 현지 통화 지급. 각 단계별 비용 및 완료 기준은 별개다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#81a4c0"/></marker>
+    <style>
+      text{font-family:Arial,'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif;fill:#e1ecf9}
+      .heading{font-size:29px;font-weight:700}.intro{font-size:16px;fill:#a9bdd3}
+      .label{font-size:21px;font-weight:700}.sub{font-size:15px;fill:#b9cae0}.small{font-size:14px;fill:#a9bdd3}
+    </style>
+  </defs>
+  <rect width="960" height="460" rx="22" fill="#102238"/>
+  <text x="34" y="47" class="heading">국경 간 지급 · 자금 경로 예시</text>
+  <text x="34" y="76" class="intro">체인 전송 속도는 최종 수취인 입금 시간과 같지 않다.</text>
+
+  <g fill="#193853" stroke="#325c7a" stroke-width="1.3">
+    <rect x="36" y="112" width="160" height="124" rx="13"/>
+    <rect x="218" y="112" width="160" height="124" rx="13"/>
+    <rect x="400" y="112" width="160" height="124" rx="13" fill="#163f45" stroke="#469694"/>
+    <rect x="582" y="112" width="160" height="124" rx="13"/>
+    <rect x="764" y="112" width="160" height="124" rx="13" fill="#29466a" stroke="#698cc0"/>
+  </g>
+  <g fill="none" stroke="#81a4c0" stroke-width="2.6" marker-end="url(#arrow)">
+    <path d="M196 174H217"/><path d="M378 174H399"/><path d="M560 174H581"/><path d="M742 174H763"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="116" y="145" class="small">01 · SEND</text><text x="116" y="177" class="label">원화 납입</text><text x="116" y="205" class="sub">송금 견적·수수료</text>
+    <text x="298" y="145" class="small">02 · ON-RAMP</text><text x="298" y="177" class="label">토큰 매입</text><text x="298" y="205" class="sub">환율·유동성</text>
+    <text x="480" y="145" class="small">03 · ON-CHAIN</text><text x="480" y="177" class="label">체인 전송</text><text x="480" y="205" class="sub">체인 비용·확정성</text>
+    <text x="662" y="145" class="small">04 · OFF-RAMP</text><text x="662" y="177" class="label">토큰 환전</text><text x="662" y="205" class="sub">상환·환전 비용</text>
+    <text x="844" y="145" class="small">05 · PAYOUT</text><text x="844" y="177" class="label">현지 지급</text><text x="844" y="205" class="sub">수취인 통장 입금</text>
+  </g>
+  <rect x="36" y="268" width="888" height="142" rx="13" fill="#192d43" stroke="#345675"/>
+  <text x="59" y="301" class="label">공통 비교 기준</text>
+  <g font-size="17">
+    <text x="60" y="341" fill="#75dbbd">01</text><text x="91" y="341">총 납부액 대비 실제 수취액</text>
+    <text x="510" y="341" fill="#75dbbd">02</text><text x="541" y="341">수취 계좌 입금까지 걸린 시간</text>
+    <text x="60" y="378" fill="#75dbbd">03</text><text x="91" y="378">실패·오송금·환불 처리 비용</text>
+    <text x="510" y="378" fill="#75dbbd">04</text><text x="541" y="378">인허가·고객보호·책임 주체</text>
+  </g>
+  <text x="36" y="436" class="small">설명용 자체 제작 · 실제 수수료·사업자·허용 범위를 나타내지 않음</text>
+</svg>
