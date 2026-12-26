@@ -2,7 +2,7 @@ title: Stablecoin Reference
 description: 스테이블코인 학습 자료·뉴스·분석 모음 — 메커니즘, 규제, 시장, 활용 사례 정리
 baseurl: "/stablecoin-reference"
 url: "https://pm430.github.io"
-version: "v0.1"
+version: "v0.2"
 
 markdown: kramdown
 highlighter: rouge
@@ -20,7 +20,7 @@ categories_list:
     icon: 🚀
   - id: mechanism
     name: 메커니즘
-    desc: 알고리즘 vs 담보형 vs CBDC 작동 원리
+    desc: 담보형·합성형·알고리즘형, 토큰화 예금·CBDC와 차이
     icon: ⚙️
   - id: regulation
     name: 규제
@@ -41,6 +41,8 @@ categories_list:
 
 exclude:
   - CLAUDE.md
+  - scripts
+  - AGENTS.md
   - Gemfile
   - Gemfile.lock
   - README.md
