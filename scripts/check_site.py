@@ -13,10 +13,15 @@ class Document(HTMLParser):
     def __init__(self, path):
         super().__init__(convert_charrefs=True)
         self.links, self.ids, self.inline = [], set(), []
+        self.titles, self.descriptions = 0, 0
         self.feed(path.read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
+        if tag == "title":
+            self.titles += 1
+        if tag == "meta" and values.get("name") == "description":
+            self.descriptions += 1
         if values.get("id"):
             self.ids.add(values["id"])
         for key in ("href", "src"):
@@ -38,6 +43,7 @@ def check(url, current):
         if parsed.netloc != "pm430.github.io":
             return
         if not parsed.path.startswith(BASE):
+            errors.append(f"{current}: same-host URL escapes baseurl {url}")
             return
     path = unquote(parsed.path)
     if path.startswith(BASE):
@@ -59,6 +65,8 @@ def check(url, current):
         errors.append(f"{current}: missing anchor {url}")
 
 for path, document in docs.items():
+    if document.titles != 1 or document.descriptions != 1:
+        errors.append(f"{path}: duplicate or missing title/description metadata")
     for url in document.links:
         check(url, path)
     errors.extend(f"{path}: {reason}" for reason in document.inline)

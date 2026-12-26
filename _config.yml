@@ -3,6 +3,8 @@ description: 스테이블코인 학습 자료·뉴스·분석 모음 — 메커�
 baseurl: "/stablecoin-reference"
 url: "https://pm430.github.io"
 version: "v0.2"
+lang: ko_KR
+timezone: Asia/Seoul
 
 markdown: kramdown
 highlighter: rouge
@@ -41,6 +43,8 @@ categories_list:
 
 exclude:
   - CLAUDE.md
+  - vendor
+  - .bundle
   - scripts
   - AGENTS.md
   - Gemfile

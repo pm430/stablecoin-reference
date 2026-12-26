@@ -15,6 +15,8 @@ jobs:
           ruby-version: '3.3'
           bundler-cache: true
       - name: Build and check internal links
+        env:
+          JEKYLL_ENV: production
         run: |
           bundle exec jekyll build
           python3 scripts/check_site.py _site
