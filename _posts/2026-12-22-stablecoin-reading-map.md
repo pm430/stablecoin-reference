@@ -4,6 +4,7 @@ title: "스테이블코인 처음 읽기: 15분 학습 지도"
 categories: onboarding
 tags: [스테이블코인, 입문]
 date: 2026-12-22 08:00:00 +0900
+last_modified_at: 2026-12-26 08:00:00 +0900
 excerpt: "발행·상환에서 결제 운영까지, 목적별로 읽는 순서입니다."
 ---
 
@@ -20,6 +21,7 @@ excerpt: "발행·상환에서 결제 운영까지, 목적별로 읽는 순서�
 | 해외송금과 환전, 은행 지급을 어떻게 비교하는가 | [국경 간 지급 레일과 총비용]({{ site.baseurl }}{% post_url 2026-12-22-stablecoin-cross-border-payment %}) |
 | 지갑·토큰·체인과 거래 통제는 무엇인가 | [지갑과 거래 통제]({{ site.baseurl }}{% post_url 2026-12-22-stablecoin-wallet-controls %}) |
 | 결제 서비스에 붙이면 무엇이 달라지는가 | [PG 관점 도입 체크리스트]({{ site.baseurl }}{% post_url 2026-12-22-stablecoin-pg-settlement %}) |
+| 체인 거래가 언제 실제 결제·정산 완료가 되는가 | [결제 완결성과 장애 대응]({{ site.baseurl }}{% post_url 2026-12-26-stablecoin-settlement-finality %}) |
 
 **스테이블코인과 토큰화 예금·CBDC는 같은 말이 아니다.** 토큰화 예금은 일반적으로 은행 예금채권을 다른 기술로 표현한 것이고, CBDC는 중앙은행의 부채다. 스테이블코인의 청구권과 보호 범위는 발행 구조와 관할에 따라 다르다. 같은 달러 표시라고 예금과 동일하게 취급하면 안 된다. [BIS 연차보고서](https://www.bis.org/publications/aer-2025/next-generation-monetary-financial-system)
 

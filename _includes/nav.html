@@ -6,11 +6,11 @@
       <a href="{{ site.baseurl }}/" class="sidebar-title">{{ site.title }}</a>
     </div>
 
-    <div class="sidebar-search">
+    <button type="button" class="sidebar-search" aria-haspopup="dialog" aria-controls="searchModal" aria-expanded="false">
       <span>⌕</span>
-      <input type="text" id="searchInput" placeholder="검색 (⌘K)…" aria-label="검색" readonly>
-      <span class="search-kbd">⌘K</span>
-    </div>
+      <span class="sidebar-search-label">검색</span>
+      <span class="search-kbd">⌘/Ctrl K</span>
+    </button>
 
     <div class="sidebar-section">
       <nav class="sidebar-nav">

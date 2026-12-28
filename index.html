@@ -5,8 +5,21 @@ title: 홈
 <div class="page-wrapper">
   {% assign now_s = site.time | date: "%s" | plus: 0 %}
   {% assign new_count = 0 %}
+  {% assign last_update_s = 0 %}
+  {% assign last_update = "" %}
+  {% assign watch = site.pages | where: "url", "/pages/industry-watch/" | first %}
+  {% if watch.last_modified_at %}
+    {% assign last_update = watch.last_modified_at %}
+    {% assign last_update_s = last_update | date: "%s" | plus: 0 %}
+  {% endif %}
   {% for post in site.posts %}
     {% assign post_s = post.date | date: "%s" | plus: 0 %}
+    {% assign modified = post.last_modified_at | default: post.date %}
+    {% assign modified_s = modified | date: "%s" | plus: 0 %}
+    {% if modified_s > last_update_s %}
+      {% assign last_update = modified %}
+      {% assign last_update_s = modified_s %}
+    {% endif %}
     {% assign diff = now_s | minus: post_s | divided_by: 86400 %}
     {% if diff <= 14 %}{% assign new_count = new_count | plus: 1 %}{% endif %}
   {% endfor %}
@@ -29,10 +42,10 @@ title: 홈
       <span class="stat-label">Articles</span>
       <span class="stat-value">{% if site.posts.size < 10 %}0{% endif %}{{ site.posts.size }}</span>
     </div>
-    {% if site.posts.first %}
+    {% if last_update != "" %}
     <div class="stat-item">
-      <span class="stat-label">Last update</span>
-      <span class="stat-value">{{ site.posts.first.date | date: "%Y.%m.%d" }}</span>
+      <span class="stat-label">최근 갱신</span>
+      <span class="stat-value">{{ last_update | date: "%Y.%m.%d" }}</span>
     </div>
     {% endif %}
     {% if new_count > 0 %}

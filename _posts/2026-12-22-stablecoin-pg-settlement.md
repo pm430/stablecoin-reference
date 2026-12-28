@@ -4,6 +4,7 @@ title: "결제·정산 레일로 쓰는 스테이블코인: PG 체크리스트"
 categories: use-cases
 tags: [결제, 정산, PG, 대사]
 date: 2026-12-22 08:00:00 +0900
+last_modified_at: 2026-12-26 08:00:00 +0900
 excerpt: "고객 결제수단과 기관 정산자산을 구분하고 실패·환불까지 설계합니다."
 ---
 
@@ -41,4 +42,4 @@ excerpt: "고객 결제수단과 기관 정산자산을 구분하고 실패·환
 
 [VISA 미국 기관 정산 발표](https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.21951.html) · [Visa Direct 사전 자금 예치 사례](https://corporate.visa.com/content/VISA/visacorporate/global/en/home/sites/visa-perspectives/newsroom/visa-direct-moves-stablecoin-pilots-production.html)
 
-관련 글: [지갑·거래 통제]({{ site.baseurl }}{% post_url 2026-12-22-stablecoin-wallet-controls %}) · [국경 간 지급 레일과 총비용]({{ site.baseurl }}{% post_url 2026-12-22-stablecoin-cross-border-payment %}).
+관련 글: [결제 완결성과 장애 대응]({{ site.baseurl }}{% post_url 2026-12-26-stablecoin-settlement-finality %}) · [지갑·거래 통제]({{ site.baseurl }}{% post_url 2026-12-22-stablecoin-wallet-controls %}) · [국경 간 지급 레일과 총비용]({{ site.baseurl }}{% post_url 2026-12-22-stablecoin-cross-border-payment %}).

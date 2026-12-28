@@ -4,12 +4,26 @@ layout: none
 [
   {% for post in site.posts %}
     {
-      "title"    : "{{ post.title | escape }}",
-      "category" : "{{ post.categories | join: ', ' }}",
-      "tags"     : "{{ post.tags | join: ', ' }}",
-      "url"      : "{{ post.url | prepend: site.baseurl }}",
-      "date"     : "{{ post.date | date: '%Y.%m.%d' }}",
-      "excerpt"  : "{{ post.excerpt | strip_html | strip_newlines | escape }}"
-    }{% unless forloop.last %},{% endunless %}
+      "title": {{ post.title | jsonify }},
+      "category": {{ post.categories | join: ', ' | jsonify }},
+      "tags": {{ post.tags | join: ', ' | jsonify }},
+      "url": {{ post.url | relative_url | jsonify }},
+      "date": {{ post.date | date: '%Y.%m.%d' | jsonify }},
+      "excerpt": {{ post.excerpt | strip_html | strip_newlines | jsonify }}
+    },
   {% endfor %}
+  {
+    "title": "업계 이슈 트래커", "category": "업계 동향", "tags": "규제 정책 발표 시행 금융기관 한국은행",
+    "url": {{ '/pages/industry-watch/' | relative_url | jsonify }}, "date": "", "excerpt": "규제와 결제 서비스의 진행 단계 및 원문"
+  },
+  {
+    "title": "용어 사전", "category": "용어", "tags": "Glossary", 
+    "url": {{ '/pages/glossary/' | relative_url | jsonify }}, "date": "", "excerpt": "스테이블코인 핵심 용어"
+  }{% for item in site.data.glossary %},
+  {
+    "title": {{ item.term | jsonify }},
+    "category": "용어 사전", "tags": {{ item.category | append: ' ' | append: item.en | jsonify }},
+    "url": {{ '/pages/glossary/#' | append: item.id | relative_url | jsonify }},
+    "date": "", "excerpt": {{ item.description | strip_html | strip_newlines | jsonify }}
+  }{% endfor %}
 ]

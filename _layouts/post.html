@@ -17,7 +17,8 @@ layout: default
       <h1>{{ page.title }}</h1>
       <div class="post-header-meta">
         {% if diff_days <= 14 %}<span class="badge-new">NEW</span>{% endif %}
-        <span class="post-meta-date">{{ page.date | date: "%Y.%m.%d" }}</span>
+        <span class="post-meta-date">게시 {{ page.date | date: "%Y.%m.%d" }}</span>
+        {% if page.last_modified_at %}<span class="post-meta-date">갱신 {{ page.last_modified_at | date: "%Y.%m.%d" }}</span>{% endif %}
         <span class="post-meta-read">· {{ read_min }}분</span>
         {% if cat %}<span class="post-tag">{{ cat.name }}</span>{% endif %}
         {% for tag in page.tags %}<span class="post-tag">{{ tag }}</span>{% endfor %}
@@ -31,53 +32,6 @@ layout: default
       {{ content }}
     </div>
 
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        var content = document.querySelector('.post-content');
-        var tocList = document.getElementById('tocList');
-        var postToc = document.getElementById('postToc');
-        var headers = content.querySelectorAll('h2, h3');
-        
-        if (headers.length > 1) {
-          postToc.style.display = 'block';
-          headers.forEach(function(header, index) {
-            var id = header.id || 'header-' + index;
-            header.id = id;
-            
-            var li = document.createElement('li');
-            li.className = 'toc-' + header.tagName.toLowerCase();
-            var a = document.createElement('a');
-            a.href = '#' + id;
-            a.textContent = header.textContent;
-            li.appendChild(a);
-            tocList.appendChild(li);
-          });
-
-          // ScrollSpy
-          var tocLinks = tocList.querySelectorAll('a');
-          var observerOptions = {
-            root: null,
-            rootMargin: '-10% 0px -80% 0px',
-            threshold: 0
-          };
-
-          var observer = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry) {
-              if (entry.isIntersecting) {
-                var id = entry.target.id;
-                tocLinks.forEach(function(link) {
-                  link.classList.toggle('active', link.getAttribute('href') === '#' + id);
-                });
-              }
-            });
-          }, observerOptions);
-
-          headers.forEach(function(header) {
-            observer.observe(header);
-          });
-        }
-      });
-    </script>
 
     <div class="post-pagination">
       {% if page.previous %}
